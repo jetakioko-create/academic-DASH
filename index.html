@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack · Academic Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER BANNER -->
+  <header class="banner">
+    <div class="logo-area">
+      <svg class="svg-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="60" height="36" rx="8" fill="#FFB347" stroke="#fff" stroke-width="3"/>
+        <path d="M20 50 L50 20 L80 50" stroke="#fff" stroke-width="5" fill="none"/>
+        <circle cx="50" cy="30" r="8" fill="#fff"/>
+        <text x="36" y="68" font-family="Arial" font-weight="bold" font-size="26" fill="#0B2B4A">📘</text>
+      </svg>
+      <div>
+        <h1>EduTrack</h1>
+        <span>Academic Dashboard · Machakos University</span>
+      </div>
+    </div>
+    <!-- Part E: Live clock (setInterval) -->
+    <div class="live-clock">
+      <div id="clock-time">00:00:00</div>
+      <div id="clock-date" class="clock-date"></div>
+    </div>
+  </header>
+
+  <!-- Part E: Moving ticker banner -->
+  <div class="ticker-wrap">
+    <div class="ticker-text" id="ticker">Loading statistics…</div>
+  </div>
+
+  <main>
+
+    <!-- ===== STATS BAR (Part D) ===== -->
+    <section class="stats-bar">
+      <div class="stat-card blue">
+        <span id="stat-total">0</span>
+        <small>total students</small>
+      </div>
+      <div class="stat-card green">
+        <span id="stat-pass">0</span>
+        <small>Pass </small>
+      </div>
+      <div class="stat-card red">
+        <span id="stat-fail">0</span>
+        <small>Fail</small>
+      </div>
+      <div class="stat-card purple">
+        <span id="stat-avg">—</span>
+        <small>Class Average</small>
+      </div>
+      <div class="stat-card gold">
+        <span id="stat-top-score">—</span>
+        <small id="stat-top-name">Top Performer</small>
+      </div>
+    </section>
+
+    <!-- ===== FORM CARD (Part A) ===== -->
+    <section class="form-card">
+      <form id="studentForm" novalidate>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g.Jessica Mwikali" />
+          </div>
+          <div class="input-group">
+            <label for="regNo">Reg. Number</label>
+            <input type="text" id="regNo" placeholder="e.g. E37-10023-2024" />
+          </div>
+          <div class="input-group">
+            <label for="catMarks">CAT Marks (0–30)</label>
+            <input type="number" id="catMarks" min="0" max="30" placeholder="e.g. 24" />
+          </div>
+          <div class="input-group">
+            <label for="examMarks">Exam Marks (0–70)</label>
+            <input type="number" id="examMarks" min="0" max="70" placeholder="e.g. 55" />
+          </div>
+          <button type="submit" class="btn-submit"> Add Record</button>
+        </div>
+        <div id="formError" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- ===== SEARCH + ACTION BUTTONS ===== -->
+    <div class="utility-row">
+      <div class="search-box">
+        <span></span>
+        <input type="text" id="searchInput" placeholder="Search by name or reg number…" />
+        <button id="clearSearch">Clear</button>
+      </div>
+      <div class="action-btns">
+        <!-- Sort by total -->
+        <button class="btn-action sort" id="sortBtn">↓ Sort by Total</button>
+        <button class="btn-action" id="printBtn"> Print Report</button>
+      </div>
+    </div>
+
+    <!--  DYNAMIC TABLE  -->
+    <div class="table-card">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Full Name</th>
+            <th>Reg. Number</th>
+            <th>CAT</th>
+            <th>Exam</th>
+            <th>Total</th>
+            <th>Grade</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <!-- All rows built by JavaScript -->
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast">✓ Student added!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
